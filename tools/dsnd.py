@@ -6,7 +6,7 @@ sends to OUT so that 1.0 = full scale. Board circuit programs live in tools/dsnd
 import math
 import struct
 
-FS = 44000000.0 / 917               # Phoenix core: 44 MHz / TICK 917 (rtl/sound/dsnd_engine.sv), 47982.6 Hz
+FS = 44000000.0 / 917               # Phoenix core: 44 MHz / TICK 917 (rtl/rodimus/dsnd_engine/dsnd_engine.sv), 47982.6 Hz
 ONE = 1 << 24
 OPS = dict(END=0, LD=1, LDI=2, ADD=3, SUB=4, ADDI=5, MULI=6, MUL=7, ST=8, STF=9, LDIF=10, RC=11, RCM=12, CMP=13,
            CMPI=14, MAXI=15, MINI=16, BIT=17, NOT=18, NOISE=19, OUT=20, LDF=21, SKF=22, SKNF=23, LDL=24, ABS=25,

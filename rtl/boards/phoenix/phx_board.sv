@@ -101,6 +101,7 @@ assign z80pa85_0_i.i8080  = ~opt[2];
 assign z80pa85_0_i.i8085  = ~opt[2];
 assign z80pa85_0_i.rim_d  = {surv_sid, 7'h0F};
 assign z80pa85_0_i.di     = cpu_di;
+assign z80pa85_0_i.rst    = 1'b0;
 assign A      = z80pa85_0_o.a;
 assign cpu_do = z80pa85_0_o.dout;
 assign m1_n   = z80pa85_0_o.m1_n;
@@ -328,10 +329,10 @@ wire        vram_we = wr_stb & cs_vram;
 wire [11:0] ram0_a, ram0_ba, ram1_a, ram1_ba;
 wire  [7:0] ram0_wd, ram0_q, ram0_bq, ram1_wd, ram1_q, ram1_bq;
 wire        ram0_we, ram1_we;
-assign pr_i[0].a_addr = {3'd0, ram0_a};   assign pr_i[0].a_d = ram0_wd;  assign pr_i[0].a_we = ram0_we;
-assign pr_i[0].b_addr = {3'd0, ram0_ba};  assign pr_i[0].b_d = 8'd0;     assign pr_i[0].b_we = 1'b0;
-assign pr_i[1].a_addr = {3'd0, ram1_a};   assign pr_i[1].a_d = ram1_wd;  assign pr_i[1].a_we = ram1_we;
-assign pr_i[1].b_addr = {3'd0, ram1_ba};  assign pr_i[1].b_d = 8'd0;     assign pr_i[1].b_we = 1'b0;
+assign pr_i[0].a_addr = {4'd0, ram0_a};   assign pr_i[0].a_d = ram0_wd;  assign pr_i[0].a_we = ram0_we;
+assign pr_i[0].b_addr = {4'd0, ram0_ba};  assign pr_i[0].b_d = 8'd0;     assign pr_i[0].b_we = 1'b0;
+assign pr_i[1].a_addr = {4'd0, ram1_a};   assign pr_i[1].a_d = ram1_wd;  assign pr_i[1].a_we = ram1_we;
+assign pr_i[1].b_addr = {4'd0, ram1_ba};  assign pr_i[1].b_d = 8'd0;     assign pr_i[1].b_we = 1'b0;
 assign ram0_q = pr_o[0].a_q;  assign ram0_bq = pr_o[0].b_q;
 assign ram1_q = pr_o[1].a_q;  assign ram1_bq = pr_o[1].b_q;
 assign ram0_a  = {page, A[10:0]};  assign ram0_wd = cpu_do;  assign ram0_we = vram_we & ~A[11];  assign fg_cq = ram0_q;
@@ -341,6 +342,7 @@ assign ram1_ba = {page, bg_va};    assign bg_vq = ram1_bq;
 
 wire [7:0] in0_v = {cocktail ? ctrl[7:4] : ctrl[3:0],
                     opt[3] ? ~(prot_q == 8'h0C || prot_q == 8'h30) : in0[3], in0[2:0]};
+wire [7:0] ay_dout;
 always @(*) begin
     cpu_di = 8'hFF;
     if (cs_rom)       cpu_di = rom_q;
@@ -394,7 +396,6 @@ always @(posedge clk) begin
     end
 end
 
-wire [7:0] ay_dout;
 wire [9:0] ay_snd;
 assign ay_0_i.ce     = div == 4'd15 && !pause;
 assign ay_0_i.bdir   = (cs_ayadr | cs_aydat) & mem_wr;

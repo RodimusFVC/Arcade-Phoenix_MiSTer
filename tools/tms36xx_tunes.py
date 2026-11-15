@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill the tune ROM of rtl/sound/tms36xx.sv from MAME's devices/sound/tms36xx.cpp tune tables.
+"""Fill the tune ROM of rtl/rodimus/tms36xx/tms36xx.sv from MAME's devices/sound/tms36xx.cpp tune tables.
 ROM layout: tune 1 at 0, tune 2 at 576, tune 3 at 1152 (96 steps x 6 harmonics), tune 4 (13 notes x 6) at 1728.
 Entries are MAME's macro values ((int)((FSCALE << n) * ratio), FSCALE 1024), evaluated with C truncation.
     tms36xx_tunes.py <tms36xx.cpp> <tms36xx.sv>"""

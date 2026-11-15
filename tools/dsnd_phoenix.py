@@ -3,7 +3,7 @@
 
 Sources: LATCH1 = sound control A (6000-63FF write), LATCH2 = sound control B (6800-6BFF write).
 Output = MAME's mix without the melody chip: 0.6 x discrete (effects 1 / 2, NODE_90) + 0.4 x custom noise.
-The MM6221AA melody (control B bits 6-7) is rtl/sound/tms36xx.sv, added in the board at 0.5.
+The MM6221AA melody (control B bits 6-7) is rtl/rodimus/tms36xx/tms36xx.sv, added in the board at 0.5.
 
 Effect 1 (control B: D0-3 counter preload, D4 FREQ, D5 FILT): C7 two-state RC (MAME DST_RCDISC4 type 1, R22 470R as
   on real boards) -> LM324 <52> -> CV of 555 <48> (R25 47k, R26 47k, C8 1n) -> LS163 <13> preload / LS74 <21> /2

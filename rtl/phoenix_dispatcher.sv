@@ -100,9 +100,9 @@ assign pool_i      = phx_pr_i;
 wire [15:0] z80pa85_0_a;
 wire  [7:0] z80pa85_0_do;
 wire        z80pa85_0_m1_n, z80pa85_0_mreq_n, z80pa85_0_iorq_n, z80pa85_0_rd_n, z80pa85_0_wr_n, z80pa85_0_rfsh_n, z80pa85_0_sod;
-T80pa #(.Mode(0)) z80pa85_0
+t80sv_T80pa_phx #(.Mode(0)) z80pa85_0
 (
-    .RESET_n(~reset), .CLK(clk), .CEN_p(z80pa85_0_i.cen_p), .CEN_n(z80pa85_0_i.cen_n),
+    .RESET_n(~(reset | z80pa85_0_i.rst)), .CLK(clk), .CEN_p(z80pa85_0_i.cen_p), .CEN_n(z80pa85_0_i.cen_n),
     .WAIT_n(z80pa85_0_i.wait_n), .INT_n(z80pa85_0_i.int_n), .NMI_n(z80pa85_0_i.nmi_n), .BUSRQ_n(1'b1),
     .M1_n(z80pa85_0_m1_n), .MREQ_n(z80pa85_0_mreq_n), .IORQ_n(z80pa85_0_iorq_n), .RD_n(z80pa85_0_rd_n),
     .WR_n(z80pa85_0_wr_n), .RFSH_n(z80pa85_0_rfsh_n), .HALT_n(), .BUSAK_n(),
