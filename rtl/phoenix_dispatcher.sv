@@ -52,8 +52,8 @@ localparam RAM_AW     = 12;
 
 chip_pool_pkg::z80pa85_i_t phx_z80pa85_0_i, z80pa85_0_i;
 chip_pool_pkg::z80pa85_o_t z80pa85_0_o;
-chip_pool_pkg::ay_i_t      phx_ay_0_i, ay_0_i;
-chip_pool_pkg::ay_o_t      ay_0_o;
+chip_pool_pkg::ay8910_i_t  phx_ay_0_i, ay_0_i;
+chip_pool_pkg::ay8910_o_t  ay_0_o;
 chip_pool_pkg::tms36xx_i_t phx_tms36xx_0_i, tms36xx_0_i;
 chip_pool_pkg::tms36xx_o_t tms36xx_0_o;
 chip_pool_pkg::dsnd_i_t    phx_dsnd_0_i, dsnd_0_i;
@@ -108,7 +108,8 @@ t80sv_T80pa_phx #(.Mode(0)) z80pa85_0
     .WR_n(z80pa85_0_wr_n), .RFSH_n(z80pa85_0_rfsh_n), .HALT_n(), .BUSAK_n(),
     .OUT0(1'b0), .A(z80pa85_0_a), .DI(z80pa85_0_i.di), .DO(z80pa85_0_do), .R800_mode(1'b0),
     .I8080(z80pa85_0_i.i8080), .I8085(z80pa85_0_i.i8085), .RIM_D(z80pa85_0_i.rim_d), .SOD(z80pa85_0_sod),
-    .REG(), .DIRSet(1'b0), .DIR(212'd0)
+    .REG(), .DIRSet(1'b0), .DIR(212'd0), .RST55(z80pa85_0_i.rst55), .RST65(z80pa85_0_i.rst65),
+    .RST75(z80pa85_0_i.rst75), .TRAP(z80pa85_0_i.trap)
 );
 assign z80pa85_0_o.a      = z80pa85_0_a;      assign z80pa85_0_o.dout   = z80pa85_0_do;
 assign z80pa85_0_o.m1_n   = z80pa85_0_m1_n;   assign z80pa85_0_o.mreq_n = z80pa85_0_mreq_n;
@@ -116,17 +117,8 @@ assign z80pa85_0_o.iorq_n = z80pa85_0_iorq_n; assign z80pa85_0_o.rd_n   = z80pa8
 assign z80pa85_0_o.wr_n   = z80pa85_0_wr_n;   assign z80pa85_0_o.rfsh_n = z80pa85_0_rfsh_n;
 assign z80pa85_0_o.sod    = z80pa85_0_sod;
 
-// ay_0: phx Survival AY-3-8910 (jt49_bus, sel = 1)
-wire [7:0] ay_0_dout, ay_0_a, ay_0_b, ay_0_c, ay_0_iob;
-wire [9:0] ay_0_snd;
-jt49_bus ay_0
-(
-    .rst_n(~reset), .clk(clk), .clk_en(ay_0_i.ce), .bdir(ay_0_i.bdir), .bc1(ay_0_i.bc1), .din(ay_0_i.din), .sel(1'b1),
-    .dout(ay_0_dout), .sound(ay_0_snd), .A(ay_0_a), .B(ay_0_b), .C(ay_0_c), .sample(),
-    .IOA_in(ay_0_i.ioa_in), .IOA_out(), .IOB_in(ay_0_i.iob_in), .IOB_out(ay_0_iob)
-);
-assign ay_0_o.dout = ay_0_dout; assign ay_0_o.a = ay_0_a; assign ay_0_o.b = ay_0_b; assign ay_0_o.c = ay_0_c;
-assign ay_0_o.iob_out = ay_0_iob; assign ay_0_o.sound = ay_0_snd;
+// ay_0: phx Survival AY-3-8910 (ay8910sv; default tables = legacy output, 1K loads; port B read = protection)
+ay8910sv_fleet #(.PORTB_PINS(1'b1)) ay_0 (.clk(clk), .i(ay_0_i), .o(ay_0_o));
 
 // tms36xx_0: phx Phoenix MM6221AA <49>; cfg_b selects the Pleiads voicing (TMS3615 stand-in for the Epson 7910)
 wire signed [15:0] tms36xx_0_audio;

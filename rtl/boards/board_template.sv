@@ -20,8 +20,8 @@ module board_template
     // shared CPU / sound chip pool (rtl/chip_pool_pkg.sv)
     output chip_pool_pkg::z80pa85_i_t z80pa85_0_i,
     input  chip_pool_pkg::z80pa85_o_t z80pa85_0_o,
-    output chip_pool_pkg::ay_i_t      ay_0_i,
-    input  chip_pool_pkg::ay_o_t      ay_0_o,
+    output chip_pool_pkg::ay8910_i_t  ay_0_i,
+    input  chip_pool_pkg::ay8910_o_t  ay_0_o,
     output chip_pool_pkg::tms36xx_i_t tms36xx_0_i,
     input  chip_pool_pkg::tms36xx_o_t tms36xx_0_o,
     output chip_pool_pkg::dsnd_i_t    dsnd_0_i,

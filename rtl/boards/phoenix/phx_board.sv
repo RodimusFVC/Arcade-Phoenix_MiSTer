@@ -18,8 +18,8 @@ module phx_board
 
     output chip_pool_pkg::z80pa85_i_t z80pa85_0_i,
     input  chip_pool_pkg::z80pa85_o_t z80pa85_0_o,
-    output chip_pool_pkg::ay_i_t      ay_0_i,
-    input  chip_pool_pkg::ay_o_t      ay_0_o,
+    output chip_pool_pkg::ay8910_i_t  ay_0_i,
+    input  chip_pool_pkg::ay8910_o_t  ay_0_o,
     output chip_pool_pkg::tms36xx_i_t tms36xx_0_i,
     input  chip_pool_pkg::tms36xx_o_t tms36xx_0_o,
     output chip_pool_pkg::dsnd_i_t    dsnd_0_i,
@@ -99,7 +99,11 @@ assign z80pa85_0_i.int_n  = 1'b1;
 assign z80pa85_0_i.nmi_n  = 1'b1;
 assign z80pa85_0_i.i8080  = ~opt[2];
 assign z80pa85_0_i.i8085  = ~opt[2];
-assign z80pa85_0_i.rim_d  = {surv_sid, 7'h0F};
+assign z80pa85_0_i.rim_d  = {surv_sid, 7'h0F};   // bit 7 = SID; t80sv ignores bits 6:0 (RIM builds them)
+assign z80pa85_0_i.rst55  = 1'b0;                // 8085 RST 5.5 / 6.5 / 7.5 / TRAP: not wired on this board
+assign z80pa85_0_i.rst65  = 1'b0;
+assign z80pa85_0_i.rst75  = 1'b0;
+assign z80pa85_0_i.trap   = 1'b0;
 assign z80pa85_0_i.di     = cpu_di;
 assign z80pa85_0_i.rst    = 1'b0;
 assign A      = z80pa85_0_o.a;
@@ -396,15 +400,19 @@ always @(posedge clk) begin
     end
 end
 
-wire [9:0] ay_snd;
+wire signed [17:0] ay_snd;
+assign ay_0_i.rst    = reset;
 assign ay_0_i.ce     = div == 4'd15 && !pause;
+assign ay_0_i.sel    = 1'b1;
+assign ay_0_i.bc2    = 1'b1;
 assign ay_0_i.bdir   = (cs_ayadr | cs_aydat) & mem_wr;
 assign ay_0_i.bc1    = (cs_ayadr & mem_wr) | (cs_aydat & mem_rd);
 assign ay_0_i.din    = cpu_do;
 assign ay_0_i.ioa_in = 8'hFF;
 assign ay_0_i.iob_in = surv_prot;
+assign ay_0_i.ym = 1'b0;
 assign ay_dout = ay_0_o.dout;
-assign ay_snd  = ay_0_o.sound;
+assign ay_snd  = $signed(ay_0_o.mix);
 
 wire [7:0] cx = crt_flip ? 8'd255 - hcnt[7:0] : hcnt[7:0];
 wire [7:0] cy = crt_flip ? 8'd207 - vcnt : vcnt;
@@ -624,10 +632,11 @@ assign tms36xx_0_i.enable_we    = 1'b0;
 assign tms36xx_0_i.voice_enable = 6'd0;
 assign mm_out = tms36xx_0_o.audio;
 
-reg  signed [26:0] ay_dc = 27'sd0;
-wire signed [11:0] ay_x  = $signed({2'b00, ay_snd}) - $signed(ay_dc[26:15]);
-always @(posedge clk) if (reset) ay_dc <= 27'sd0; else if (div == 4'd15) ay_dc <= ay_dc + 27'(ay_x);
-wire signed [16:0] ay_out = 17'(ay_x) <<< 6;
+// DC blocker; reset value = the AY's idle level (legacy output: mix = -12288 with every channel off), so no thump
+reg  signed [32:0] ay_dc = -33'sd402653184;
+wire signed [17:0] ay_x  = ay_snd - ay_dc[32:15];
+always @(posedge clk) if (reset) ay_dc <= -33'sd402653184; else if (div == 4'd15) ay_dc <= ay_dc + 33'(ay_x);
+wire signed [16:0] ay_out = 17'(ay_x >>> 1);   // Survival: the AY at half level (mix 32768 = full scale)
 
 wire signed [16:0] mix = v_surv ? ay_out : 17'(ds_out) + (v_pleiads ? 17'(mm_out >>> 2) : 17'(mm_out >>> 1));
 assign audio = (mix > 17'sd32767) ? 16'sh7FFF : (mix < -17'sd32768) ? 16'sh8000 : mix[15:0];
