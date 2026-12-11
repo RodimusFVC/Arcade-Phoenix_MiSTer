@@ -36,6 +36,16 @@
         <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 00 00 0F FF E0 FF FE FF 80 80 00 80 01 80
+            11 13 14 00 00 00 00 00 05 04 03 06 0D 0C 0B 0E
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="phoenixass.zip|phoenix.zip">
         <part crc="5b8c55a8" name="00-811.ic45"/>
@@ -52,16 +62,6 @@
         <part crc="4178aa4f" name="09-811.ic40"/>
         <part crc="7c9f2e00" name="dm74s287n.ic41"/>
         <part crc="e176b768" name="dm74s287n.ic40"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 00 00 0F FF E0 FF FE FF 80 80 00 80 01 80
-            11 13 14 00 00 00 00 00 05 04 03 06 0D 0C 0B 0E
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->
@@ -244,7 +244,6 @@
             00 00 00 00 00 00 00 14 00 00 00 00 00 00 00 00
         </part>
     </rom>
-
     <remark>Phoenix (Assa, Spanish Bootleg) (Assa Bootleg)</remark>
     <mratimestamp>20261023000000</mratimestamp>
 </misterromdescription>

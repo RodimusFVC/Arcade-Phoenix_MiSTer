@@ -36,6 +36,16 @@
         <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 08 00 0F FF E0 FF FE FF 80 80 00 80 01 80
+            11 13 14 00 00 00 00 00 05 04 03 06 0D 0C 0B 0E
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="pleiadsgmp.zip|pleiads.zip">
         <part crc="6a6dcabf" name="ic45"/>
@@ -52,16 +62,6 @@
         <part crc="a841d511" name="ic40.bin"/>
         <part crc="e176b768" name="cpu41.bin"/>
         <part crc="79350b25" name="cpu40.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 08 00 0F FF E0 FF FE FF 80 80 00 80 01 80
-            11 13 14 00 00 00 00 00 05 04 03 06 0D 0C 0B 0E
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->
@@ -244,7 +244,6 @@
             00 00 00 00 00 00 00 14 00 00 00 00 00 00 00 00
         </part>
     </rom>
-
     <remark>Pleiads (GMP Games) (GMP Games Bootleg)</remark>
     <mratimestamp>20261023000000</mratimestamp>
 </misterromdescription>

@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dsnd_rate                                        # noqa: E402,F401  master dsnd.py + this core's FS
 from dsnd import Board, FS, ONE, LATCH1, LATCH2, q, par   # noqa: E402
 
 TTL1 = 3.4                                            # DEFAULT_TTL_V_LOGIC_1

@@ -36,6 +36,16 @@
         <dip name="Cabinet" bits="16" ids="Upright,Cocktail"/>
     </switches>
 
+    <!-- Index 1: Config -->
+    <rom index="1">
+        <part>
+            00 90 07 00 00 00 B0 00 FE FF 80 80 00 01 02 80
+            11 13 14 12 00 00 00 00 05 04 03 06 0D 0C 0B 0E
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+        </part>
+    </rom>
+
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="condorn.zip|phoenix.zip">
         <part crc="c0f73929" name="1.bin"/>
@@ -52,16 +62,6 @@
         <part crc="eba42f0f" name="b.bin"/>
         <part repeat="0x100">00</part>
         <part crc="c68a49bc" name="sn74s471n.bin"/>
-    </rom>
-
-    <!-- Index 1: Config -->
-    <rom index="1">
-        <part>
-            00 90 07 00 00 00 B0 00 FE FF 80 80 00 01 02 80
-            11 13 14 12 00 00 00 00 05 04 03 06 0D 0C 0B 0E
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-        </part>
     </rom>
 
     <!-- Index 5: Sound program -->
@@ -244,7 +244,6 @@
             00 00 00 00 00 00 00 14 00 00 00 00 00 00 00 00
         </part>
     </rom>
-
     <remark>Condor (S C Novar Bootleg Of Phoenix)</remark>
     <mratimestamp>20261023000000</mratimestamp>
 </misterromdescription>
